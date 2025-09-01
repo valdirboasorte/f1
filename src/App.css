@@ -1,0 +1,33 @@
+
+/* Estilos principais do aplicativo Vida de Piloto F1 */
+.VidaDePilotoF1 {
+  min-height: 100vh;
+  background: linear-gradient(to bottom, #f8fafc, #e2e8f0);
+  color: #1e293b;
+}
+
+/* Estilo para elementos de destaque */
+.destaque-jogador {
+  background-color: #1e293b;
+  color: white;
+}
+
+/* Animações suaves */
+.transicao-suave {
+  transition: all 0.2s ease-in-out;
+}
+
+/* Estilo para cards */
+.card-corrida {
+  background: white;
+  border-radius: 1rem;
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1);
+  border: 1px solid #e2e8f0;
+}
+
+/* Responsivo */
+@media (max-width: 768px) {
+  .grid-responsivo {
+    grid-template-columns: 1fr;
+  }
+}
