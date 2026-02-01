@@ -7,7 +7,7 @@ import { AVALIACOES_CARROS } from '../../data/avaliacaoCarros';
 
 export function TelaContratos({ 
   jogador, ano, equipeAtual, 
-  avancarAno, voltarParaFimTemporada, setJogador, setTemporada, setTela
+  avancarAno, voltarParaFimTemporada
 }) {
   const [equipeEscolhida, setEquipeEscolhida] = useState(equipeAtual);
   const proximoAno = Math.min(2010, ano + 1);
@@ -96,18 +96,15 @@ export function TelaContratos({
           </div>
 
           <div className="flex gap-2">
-            <Button onClick={() => {
-            setJogador(prev => ({ ...prev, equipe: equipeEscolhida }));
-            const novaTemporada = {
-              corridas: [],
-              classificacaoPilotos: [],
-              classificacaoEquipes: []
-            };
-            setTemporada(novaTemporada);
-            setTela("corrida");
-          }}>
-            Assinar Contrato
-          </Button>
+            <Button
+              onClick={() => {
+                const equipeParaContrato = equipeEscolhida || equipeAtual;
+                avancarAno(equipeParaContrato);
+              }}
+              disabled={!equipeEscolhida && !equipeAtual}
+            >
+              Assinar Contrato
+            </Button>
             <Button onClick={voltarParaFimTemporada} variant="outline">
               Voltar
             </Button>
